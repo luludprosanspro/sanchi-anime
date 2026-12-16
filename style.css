@@ -1,0 +1,17 @@
+:root { --bg: #0f1020; --card: #1b1c36; --accent: #ff4f8b; --text: #f2f2f7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; padding: 1rem; }
+header { text-align: center; margin-bottom: 1.5rem; }
+header h1 { color: var(--accent); }
+#calendar { display: grid; grid-template-columns: repeat(7, minmax(230px, 1fr)); gap: 1rem; overflow-x: auto; }
+.day h2 { background: var(--accent); color: #fff; padding: .5rem; border-radius: 8px; font-size: 1rem; margin-bottom: .75rem; }
+.day h2 small { font-weight: normal; opacity: .9; }
+.card { display: flex; gap: .6rem; background: var(--card); border-radius: 10px; padding: .5rem; margin-bottom: .6rem; }
+.card img { width: 60px; height: 85px; object-fit: cover; border-radius: 6px; }
+.info h3 { font-size: .85rem; margin-bottom: .2rem; }
+.info p { font-size: .75rem; opacity: .85; }
+.countdown { color: #7ee0ff; font-variant-numeric: tabular-nums; }
+.countdown.released { color: #7dffa0; }
+.platforms { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.platforms a { background: var(--accent); color: #fff; text-decoration: none; font-size: .7rem; padding: .15rem .5rem; border-radius: 20px; }
+.no-platform { font-size: .7rem; opacity: .6; }

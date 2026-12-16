@@ -1,0 +1,93 @@
+:root { --bg: #0f1020; --card: #1b1c36; --accent: #ff4f8b; --text: #f2f2f7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; padding: 1rem; }
+a { color: inherit; }
+h1, h2 { margin: 1rem 0 .6rem; }
+h1 { color: var(--accent); }
+.page { max-width: 960px; margin: 0 auto; }
+.page.wide { max-width: none; }
+.empty { opacity: .7; }
+
+/* Boutons */
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .55rem 1rem; font-size: .9rem; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .5; cursor: default; filter: none; }
+.btn.small { padding: .3rem .7rem; font-size: .8rem; }
+.btn.secondary { background: transparent; border: 1px solid var(--accent); }
+.btn.ghost { background: transparent; color: var(--text); opacity: .8; }
+
+/* Menu */
+#site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; background: var(--card);
+  padding: .7rem 1rem; border-radius: 12px; margin-bottom: 1.5rem; }
+#site-header .logo { color: var(--accent); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+#site-header nav { display: flex; flex-wrap: wrap; gap: .3rem; flex: 1; }
+#site-header nav a { text-decoration: none; padding: .4rem .8rem; border-radius: 8px; }
+#site-header nav a:hover { background: #ffffff14; }
+#site-header nav a.active { background: var(--accent); color: #fff; }
+.account { display: flex; align-items: center; gap: .6rem; font-size: .85rem; }
+
+/* Fenêtre de connexion */
+dialog { margin: auto; background: var(--card); color: var(--text); border: 1px solid var(--accent);
+  border-radius: 12px; padding: 1.2rem; width: min(360px, 90%); }
+dialog::backdrop { background: #000a; }
+dialog label { display: block; margin: .7rem 0; font-size: .85rem; }
+dialog input { display: block; width: 100%; margin-top: .25rem; padding: .5rem; border-radius: 6px;
+  border: 1px solid #ffffff33; background: var(--bg); color: var(--text); }
+#auth-error { color: #ff8a8a; font-size: .8rem; min-height: 1.2em; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Podium */
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 1rem; margin: 1.5rem 0 2.5rem; }
+.step { display: flex; flex-direction: column; align-items: center; text-align: center; width: 190px; }
+.step img { width: 120px; height: 170px; object-fit: cover; border-radius: 10px; }
+.step.rank1 img { width: 150px; height: 215px; }
+.step .medal { font-size: 2rem; }
+.step .title-link { margin-top: .4rem; font-weight: 600; text-decoration: none; }
+.step .block { width: 100%; margin-top: .6rem; border-radius: 10px 10px 0 0; background: var(--accent);
+  color: #fff; font-size: 2rem; font-weight: 700; padding-top: .3rem; }
+.rank1 .block { height: 110px; } .rank2 .block { height: 80px; } .rank3 .block { height: 60px; }
+.clicks { font-size: .75rem; opacity: .8; }
+
+/* Animes déjà cliqués */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+.tile { background: var(--card); border-radius: 10px; padding: .6rem; text-align: center; }
+.tile img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; }
+.tile .title-link { display: block; margin-top: .4rem; font-size: .85rem; text-decoration: none; }
+
+/* Calendrier */
+.day h2 { background: var(--accent); color: #fff; padding: .5rem; border-radius: 8px; font-size: 1rem; margin: 0 0 .75rem; }
+.day h2 small { font-weight: normal; opacity: .9; }
+.day.today h2 { box-shadow: 0 0 0 3px #ffffff55; }
+.card { display: flex; gap: .6rem; background: var(--card); border-radius: 10px; padding: .5rem; margin-bottom: .6rem; }
+.card img { width: 60px; height: 85px; object-fit: cover; border-radius: 6px; display: block; }
+.info h3 { font-size: .85rem; margin-bottom: .2rem; }
+.info h3 a { text-decoration: none; }
+.info p { font-size: .75rem; opacity: .85; }
+.countdown { color: #7ee0ff; font-variant-numeric: tabular-nums; }
+.countdown.released { color: #7dffa0; }
+.platforms { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.platforms a { background: var(--accent); color: #fff; text-decoration: none; font-size: .7rem; padding: .15rem .5rem; border-radius: 20px; }
+.no-platform { font-size: .7rem; opacity: .6; }
+
+@media (max-width: 640px) {
+  .podium { gap: .4rem; }
+  .step { width: 32%; }
+  .step img, .step.rank1 img { width: 90%; height: auto; aspect-ratio: 2 / 3; }
+}
+
+/* Page calendrier : une seule rangée, barre horizontale collée en bas de l'écran */
+body.calendar-page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body.calendar-page #site-header { flex: none; }
+body.calendar-page main.page { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+body.calendar-page h1 { margin: 0 0 .3rem; }
+
+#calendar {
+  flex: 1; min-height: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 260px;
+  align-items: start; gap: 1rem;
+  overflow: auto;
+  padding-bottom: .5rem;
+  scrollbar-color: var(--accent) var(--card);
+}
+.day h2 { position: sticky; top: 0; z-index: 1; }
+.day.week-start { border-left: 3px dashed var(--accent); padding-left: 1rem; margin-left: .5rem; }
